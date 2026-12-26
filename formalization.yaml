@@ -1,0 +1,83 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 107 Disproof in Lean 4"
+  description: >-
+    Unconditional Lean 4.36.0 formalization of the disproof of Written on the
+    Wall II Conjecture 107 (WrittenOnTheWallII.GraphConjecture107.conjecture107):
+    exhibits a 10-vertex connected graph with independence number >= 6
+    (independent set {0, 1, 2, 3, 4, 5}), dist_even(v) = 5 for all v,
+    periphery B = {0, 1, 2, 3, 4, 5, 7, 8}, and dist_avg(B, V) = 144/72 = 2,
+    so max dist_even * ceil(avgB / 2) = 5 < 6 <= alpha(G). Matches
+    FormalConjectures/WrittenOnTheWallII/GraphConjecture107.lean in
+    google-deepmind/formal-conjectures.
+  authors: ["洪浩淼 (Hong Haomiao)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C12"]
+
+sources:
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 107"
+    authors: ["Ermelinda DeLaViña"]
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "website"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: "Conjecture 107 of the Written on the Wall II register of Graffiti.pc conjectures, closed by counterexample."
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/WrittenOnTheWallII/GraphConjecture107.lean)"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture107.lean"
+    type: "repository"
+    relationship: adapts
+    note: "Reference Formal Conjectures statement; Challenge.lean mirrors WrittenOnTheWallII.GraphConjecture107.conjecture107, SimpleGraph.maxEccentricityVertices, and SimpleGraph.distEven verbatim."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture107.lean"
+    relationship: adapts
+    note: "Source of the Lean statement and its terminology. The proof is external to Formal Conjectures."
+
+status:
+  scope: >-
+    Unconditionally proves WrittenOnTheWallII.GraphConjecture107.conjecture107
+    by constructing the 10-vertex connected counterexample on Fin 10 and
+    certifying its full 10x10 distance matrix via edge-Lipschitzness and
+    geodesic steps. Verifies alpha(G) >= 6 ({0, 1, 2, 3, 4, 5}), distEven(v) = 5
+    for every vertex v, periphery B = {0, 1, 2, 3, 4, 5, 7, 8}, and
+    dist_avg(B, V) = 144/72 = 2, giving 5 * ceil(2 / 2) = 5 < 6 <= alpha(G).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon"]
+      framework: "Agent workflow for Lean 4 proof generation, debugging and verification"
+      tool_setup: "Lean 4.36.0 build, pp.all statement identity check, and axiom audit."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "GCP Linux CPU (16 vCPU, 62 GiB RAM)"
+      prompting_notes: "Formalize WrittenOnTheWallII.GraphConjecture107.conjecture107 in Lean 4.36.0."
+  spend_usd: "not tracked"
+  notes: "Hong Haomiao (洪浩淼, @dumbjack) directed the project, organized the agent workflow, provided computing resources and maintains the repository. Gemini Neon generated and debugged the Lean proofs. Agents compared the statements with Formal Conjectures and ran the Lean checks. No independent human mathematical review is claimed."
+
+fidelity:
+  divergences: "None; Challenge.lean mirrors WrittenOnTheWallII.GraphConjecture107.conjecture107, SimpleGraph.maxEccentricityVertices, and SimpleGraph.distEven verbatim from FormalConjectures/WrittenOnTheWallII/GraphConjecture107.lean and FormalConjecturesForMathlib."
+
+review:
+  status: "Machine-checked; no independent human mathematical review claimed"
+  reviewers: []
+  notes: "Built cleanly on Lean 4.36.0 with module headers on all Lean source files, zero sorry and zero warnings in Solution, pp.all exact type identity with Challenge, and only the three standard Lean axioms."
+
+alignment:
+  namespace: WrittenOnTheWallII.GraphConjecture107
+  statements:
+    - source: "Formal Conjectures WrittenOnTheWallII.GraphConjecture107.conjecture107"
+      lean: "WrittenOnTheWallII.GraphConjecture107.conjecture107"
+      module: "Solution"
+      status: "complete"
+
+acknowledgements: "Ermelinda DeLaViña (Written on the Wall II), Formal Conjectures authors, Lean and Mathlib contributors."
